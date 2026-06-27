@@ -1,0 +1,49 @@
+package com.tap.Servlet;
+
+import java.io.IOException;
+import java.util.List;
+
+import com.tap.DAOImple.OrderTableDAOImple;
+import com.tap.model.Customer;
+import com.tap.model.OrderTable;
+
+import jakarta.servlet.*;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.*;
+
+@WebServlet("/OrderHistoryServlet")
+public class OrderHistoryServlet extends HttpServlet {
+
+    @Override
+    protected void doGet(HttpServletRequest req,
+            HttpServletResponse resp)
+            throws ServletException, IOException {
+
+        HttpSession session = req.getSession();
+
+        Customer customer =
+                (Customer) session.getAttribute("user");
+
+        if(customer==null) {
+
+            resp.sendRedirect("Login.html");
+            return;
+        }
+
+        OrderTableDAOImple dao =
+                new OrderTableDAOImple();
+
+        List<OrderTable> orders =
+                dao.getOrdersByUserId(customer.getUserId());
+        System.out.println("User ID = " + customer.getUserId());
+        System.out.println("Orders = " + orders);
+        System.out.println("Orders Size = " + orders.size());
+
+        req.setAttribute("orders", orders);
+
+        RequestDispatcher rd =
+                req.getRequestDispatcher("OrderHistory.jsp");
+
+        rd.forward(req, resp);
+    }
+}
