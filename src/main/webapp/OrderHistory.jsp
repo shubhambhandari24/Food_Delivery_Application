@@ -230,7 +230,7 @@ if(orders != null && !orders.isEmpty()){
 
         <div class="order-actions">
 
-            <a href="OrderDetailsServlet?orderId=<%=order.getOrderId()%>">
+            <a href="CartServlet?orderId=<%=order.getOrderId()%>">
     <button class="btn-fill">View Details</button>
 </a>
 

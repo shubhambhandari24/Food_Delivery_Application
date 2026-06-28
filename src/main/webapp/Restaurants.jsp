@@ -642,7 +642,7 @@ img {
 					<p class="cuisine-tag"><%= restaurant.getCulsinetype() %></p>
 					<div class="card-meta">
 						<span class="delivery-pill"><i class="fa-solid fa-bolt"></i>
-							<%= restaurant.getDeliveryTime() %></span> <span><i class="fa-solid fa-location-dot"></i>
+							<%= restaurant.getDeliveryTime() %> mins</span> <span><i class="fa-solid fa-location-dot"></i>
 							<%= restaurant.getAddress() %></span>
 					</div>
 					<a href="MenuServlet?restaurantId=<%=restaurant.getRestaurantId() %>" class="btn-view-menu">View Menu</a>

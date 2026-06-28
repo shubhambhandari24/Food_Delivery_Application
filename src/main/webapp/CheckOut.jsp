@@ -378,8 +378,8 @@ select.form-control {
 							<select name="payment" class="form-control" required>
 								<option value="" disabled selected>Select Payment Method</option>
 								<option value="COD">Cash On Delivery</option>
-								<option value="UPI">UPI / Net Banking</option>
-								<option value="CARD">Credit / Debit Card</option>
+								<option value="Cash">UPI / Net Banking</option>
+								<option value="Credit Card">Credit / Debit Card</option>
 							</select>
 						</div>
 					</form>

@@ -43,7 +43,6 @@ public class OrderHistoryServlet extends HttpServlet {
 
         RequestDispatcher rd =
                 req.getRequestDispatcher("OrderHistory.jsp");
-
-        rd.forward(req, resp);
+                rd.forward(req, resp);
     }
 }

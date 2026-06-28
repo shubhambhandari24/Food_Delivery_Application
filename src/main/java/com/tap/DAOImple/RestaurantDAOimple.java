@@ -91,7 +91,7 @@ public class RestaurantDAOimple implements RestaurantDAO {
                 String address = res.getString("address");
                 double rating = res.getDouble("rating");
                 boolean isActive = res.getBoolean("isActive");
-                String imagepath = res.getString("imagepath"); // ✅ Added
+                String imagepath = res.getString("imagepath"); 
                 
                 r = new Restaurant(name, Culsinetype, deliverytime, address, rating, isActive, imagepath);
             }

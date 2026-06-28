@@ -699,22 +699,24 @@ img {
 				for (Menu menu : allMenus) {
 				%>
 				<div class="menu-item">
-					<img src="<%=menu.getImagepath()%>" alt="Paneer Tikka">
+					<img src="<%=request.getContextPath()%>/<%=menu.getImagepath()%>"
+						alt="<%=menu.getItemName()%>">
 					<div class="menu-item-info">
 						<div class="item-top">
 							<div>
-								<h3><%= menu.getItemName() %></h3>
-								<span class="item-category"><%= menu.getCategory() %></span>
+								<h3><%=menu.getItemName()%></h3>
+								<span class="item-category"><%=menu.getCategory()%></span>
 							</div>
-							<span class="avail-badge yes"><i class="fa-solid fa-check"></i><%= menu.getIsAvailable() %></span>
+							<span class="avail-badge yes"><i class="fa-solid fa-check"></i><%=menu.getIsAvailable()%></span>
 						</div>
 						<div class="item-bottom">
-							<span class="item-price">₹<%= menu.getPrice() %></span>
+							<span class="item-price">₹<%=menu.getPrice()%></span>
 							<form action=CartServlet>
-								<input type="hidden" name="menuId" value=<%= menu.getMenuId() %>>
-								<input type="hidden" name="restaurantId" value=<%=menu.getRestaurantId() %>>
-								<input type="hidden" name="action" value="add">
-								<input type="hidden" name="quantity" value="1">
+								<input type="hidden" name="menuId" value=<%=menu.getMenuId()%>>
+								<input type="hidden" name="restaurantId"
+									value=<%=menu.getRestaurantId()%>> <input
+									type="hidden" name="action" value="add"> <input
+									type="hidden" name="quantity" value="1">
 
 								<button class="btn-add">
 									<i class="fa-solid fa-cart-plus"></i> Add
@@ -723,11 +725,9 @@ img {
 						</div>
 					</div>
 				</div>
-				<% 
-    		
-    	}
-     	
-     	%>
+				<%
+				}
+				%>
 				<!-- FOOTER -->
 				<footer class="footer">
 					<p class="footer-bottom">© 2026 FoodieExpress. All rights

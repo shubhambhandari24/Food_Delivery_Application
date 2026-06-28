@@ -73,6 +73,30 @@ body {
 	color: var(--primary);
 }
 
+/* NAV LINKS / HISTORY BUTTON FORM */
+.nav-links {
+	display: flex;
+	align-items: center;
+}
+
+.btn-history {
+	padding: 9px 24px;
+	background: transparent;
+	border: 1.5px solid var(--primary);
+	color: var(--primary);
+	border-radius: 50px;
+	font-family: 'Inter', sans-serif;
+	font-weight: 600;
+	font-size: 14px;
+	cursor: pointer;
+	transition: all 0.2s ease;
+}
+
+.btn-history:hover {
+	background: var(--primary);
+	color: var(--white);
+}
+
 /* MAIN CONTENT AREA */
 .success-container {
 	flex: 1;
@@ -162,6 +186,14 @@ body {
 	<nav class="navbar">
 		<div class="nav-container">
 			<a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
+			
+			<div class="nav-links">
+				<form action="OrderHistoryServlet" method="get" style="margin: 0; padding: 0;">
+					<button type="submit" class="btn-history">
+						<i class="fa-solid fa-clock-rotate-left" style="margin-right: 6px;"></i>History
+					</button>
+				</form>
+			</div>
 		</div>
 	</nav>
 
