@@ -185,7 +185,7 @@ body {
 
 	<nav class="navbar">
 		<div class="nav-container">
-			<a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
+			<a href="home.jsp" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
 			
 			<div class="nav-links">
 				<form action="OrderHistoryServlet" method="get" style="margin: 0; padding: 0;">

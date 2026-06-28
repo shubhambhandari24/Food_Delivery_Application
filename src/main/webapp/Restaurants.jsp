@@ -562,18 +562,18 @@ img {
 	<!-- NAVBAR -->
 	<nav class="navbar">
 		<div class="nav-container">
-			<a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
+			<a href="home.jsp" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
 			<input type="checkbox" id="nav-toggle">
 			<ul class="nav-links">
-				<li><a href="home.html">Home</a></li>
-				<li><a href="restaurants.html" class="active">Restaurants</a></li>
-				<li><a href="OrderHistory.jsp">Orders</a></li>
-				<li><a href="profile.html">Profile</a></li>
+				<li><a href="home.jsp">Home</a></li>
+				<li><a href="Restaurants.jsp" class="active">Restaurants</a></li>
+				<li><a href="OrderHistoryServlet">Orders</a></li>
+				<li><a href="Profile.html">Profile</a></li>
 				<li><a href="Cart.jsp" class="cart-link"><i
 						class="fa-solid fa-cart-shopping"></i> Cart<span
 						class="cart-badge">3</span></a></li>
 				<li><a href="login.html" class="btn-login">Login</a></li>
-				<li><a href="signup.html" class="btn-signup">Sign Up</a></li>
+				<li><a href="Signup.jsp" class="btn-signup">Sign Up</a></li>
 			</ul>
 			<label for="nav-toggle" class="hamburger"><i
 				class="fa-solid fa-bars"></i></label>
@@ -600,10 +600,13 @@ img {
 				<i class="fa-solid fa-circle-check"></i> Open Now
 			</div>
 			<div class="filter-chip">
-				<i class="fa-solid fa-sliders"></i> <select>
-					<option>Sort: Rating</option>
-					<option>Sort: Delivery Time</option>
-					<option>Sort: Name (A-Z)</option>
+				<i class="fa-solid fa-sliders"></i> <select
+					onchange="location=this.value;">
+					<option value="">Sort</option>
+					<option value="RestaurantServlet?sort=rating">Rating</option>
+					<option value="RestaurantServlet?sort=delivery">Delivery
+						Time</option>
+					<option value="RestaurantServlet?sort=name">Name A-Z</option>
 				</select>
 			</div>
 			<div class="filter-chip">
@@ -631,67 +634,70 @@ img {
 			%>
 			<div class="restaurant-card">
 				<div class="card-img-wrap">
-					<img
-						src="<%= restaurant.getImagepath() %>"
-						alt="<%= restaurant.getName() %>"> <span class="status-badge open">Open</span>
-					<span class="rating-badge"><i class="fa-solid fa-star"></i>
-						4.5</span>
+					<img src="<%=restaurant.getImagepath()%>"
+						alt="<%=restaurant.getName()%>"> <span
+						class="status-badge open">Open</span> <span class="rating-badge"><i
+						class="fa-solid fa-star"></i> 4.5</span>
 				</div>
 				<div class="card-body">
 					<h3><%=restaurant.getName()%></h3>
-					<p class="cuisine-tag"><%= restaurant.getCulsinetype() %></p>
+					<p class="cuisine-tag"><%=restaurant.getCulsinetype()%></p>
 					<div class="card-meta">
 						<span class="delivery-pill"><i class="fa-solid fa-bolt"></i>
-							<%= restaurant.getDeliveryTime() %> mins</span> <span><i class="fa-solid fa-location-dot"></i>
-							<%= restaurant.getAddress() %></span>
+							<%=restaurant.getDeliveryTime()%> mins</span> <span><i
+							class="fa-solid fa-location-dot"></i> <%=restaurant.getAddress()%></span>
 					</div>
-					<a href="MenuServlet?restaurantId=<%=restaurant.getRestaurantId() %>" class="btn-view-menu">View Menu</a>
+					<a
+						href="MenuServlet?restaurantId=<%=restaurant.getRestaurantId()%>"
+						class="btn-view-menu">View Menu</a>
 				</div>
 			</div>
 			<%
-		}
-		%>
-		</div> <%-- close restaurant-grid --%>
-	</div> <%-- close container --%>
-
-<footer class="footer">
-	<div class="container">
-		<div class="footer-grid">
-			<div class="footer-about">
-				<div class="footer-logo">
-					<i class="fa-solid fa-utensils"></i> FoodieExpress
-				</div>
-				<p>Your favorite food, delivered fast. Discover the best
-					restaurants in your city, all in one place.</p>
-			</div>
-			<div>
-				<h4>Company</h4>
-				<ul>
-					<li><a href="#">About Us</a></li>
-					<li><a href="#">Careers</a></li>
-					<li><a href="#">Partner With Us</a></li>
-				</ul>
-			</div>
-			<div>
-				<h4>For Customers</h4>
-				<ul>
-					<li><a href="Restaurants.jsp">Restaurants</a></li>
-					<li><a href="Orders.html">My Orders</a></li>
-					<li><a href="Cart.html">My Cart</a></li>
-				</ul>
-			</div>
-			<div>
-				<h4>Get Help</h4>
-				<ul>
-					<li><a href="#">Contact Us</a></li>
-					<li><a href="#">FAQs</a></li>
-					<li><a href="#">Terms &amp; Privacy</a></li>
-				</ul>
-			</div>
+			}
+			%>
 		</div>
-		<p class="footer-bottom">© 2026 FoodieExpress. All rights reserved.
-			Built as a Java Full Stack Project.</p>
+		<%-- close restaurant-grid --%>
 	</div>
-</footer>
+	<%-- close container --%>
+
+	<footer class="footer">
+		<div class="container">
+			<div class="footer-grid">
+				<div class="footer-about">
+					<div class="footer-logo">
+						<i class="fa-solid fa-utensils"></i> FoodieExpress
+					</div>
+					<p>Your favorite food, delivered fast. Discover the best
+						restaurants in your city, all in one place.</p>
+				</div>
+				<div>
+					<h4>Company</h4>
+					<ul>
+						<li><a href="#">About Us</a></li>
+						<li><a href="#">Careers</a></li>
+						<li><a href="#">Partner With Us</a></li>
+					</ul>
+				</div>
+				<div>
+					<h4>For Customers</h4>
+					<ul>
+						<li><a href="Restaurants.jsp">Restaurants</a></li>
+						<li><a href="Orders.html">My Orders</a></li>
+						<li><a href="Cart.html">My Cart</a></li>
+					</ul>
+				</div>
+				<div>
+					<h4>Get Help</h4>
+					<ul>
+						<li><a href="#">Contact Us</a></li>
+						<li><a href="#">FAQs</a></li>
+						<li><a href="#">Terms &amp; Privacy</a></li>
+					</ul>
+				</div>
+			</div>
+			<p class="footer-bottom">© 2026 FoodieExpress. All rights
+				reserved. Built as a Java Full Stack Project.</p>
+		</div>
+	</footer>
 </body>
 </html>

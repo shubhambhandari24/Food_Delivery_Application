@@ -1,3 +1,4 @@
+<%@page import="com.tap.Testing.menu_test"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
     <%@ page import="java.util.*" %>
@@ -108,13 +109,13 @@ List<OrderTable> orders = (List<OrderTable>)request.getAttribute("orders");
 <!-- NAVBAR -->
 <nav class="navbar">
   <div class="nav-container">
-    <a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
+    <a href="home.jsp" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
     <input type="checkbox" id="nav-toggle">
     <ul class="nav-links">
-      <li><a href="home.html">Home</a></li>
-      <li><a href="Restaurants.jsp">Restaurants</a></li>
+      <li><a href="home.jsp">Home</a></li>
+      <li><a href="RestaurantServlet">Restaurants</a></li>
       <li><a href="OrderHistoryServlet" class="active">Orders</a></li>
-      <li><a href="profile.html">Profile</a></li>
+      <li><a href="Profile.html">Profile</a></li>
       <li><a href="Cart.jsp" class="cart-link"><i class="fa-solid fa-cart-shopping"></i> Cart<span class="cart-badge">3</span></a></li>
       <li><a href="Login.html" class="btn-login">Login</a></li>
       <li><a href="Signup.html" class="btn-signup">Sign Up</a></li>
@@ -129,23 +130,30 @@ List<OrderTable> orders = (List<OrderTable>)request.getAttribute("orders");
     <p>Track and view your past orders</p>
   </div>
 
-  <div class="order-tabs">
-    <div class="order-tab active">All Orders</div>
-    <div class="order-tab">Preparing</div>
-    <div class="order-tab">Out for Delivery</div>
-    <div class="order-tab">Delivered</div>
-    <div class="order-tab">Cancelled</div>
-  </div>
+ 
   </div>
 
         <div class="order-list">
 
 <%
-
 if(orders != null && !orders.isEmpty()){
 
     for(OrderTable order : orders){
 
+        String statusClass = "";
+
+        if(order.getStatus().equalsIgnoreCase("Delivered")){
+            statusClass="delivered";
+        }
+        else if(order.getStatus().equalsIgnoreCase("Cancelled")){
+            statusClass="cancelled";
+        }
+        else if(order.getStatus().equalsIgnoreCase("Preparing")){
+            statusClass="preparing";
+        }
+        else{
+            statusClass="out-for-delivery";
+        }
 %>
 
 <div class="order-card">
@@ -154,36 +162,24 @@ if(orders != null && !orders.isEmpty()){
 
         <div class="order-id-block">
 
-            <!-- Change these after joining restaurant table -->
-            
+            <img class="resto-thumb"
+            src="images/fish_biryani.jpg"
+            alt="Restaurant">
 
             <div>
-                <h3>Restaurant Name</h3>
+
+                <h3>Restaurant ID : <%=order.getRestaurantId()%></h3>
 
                 <span class="order-id">
                     Order ID : #ORD<%=order.getOrderId()%>
                 </span>
+
             </div>
 
         </div>
 
-        <%
-            String cssClass = "";
-
-            if(order.getStatus().equals("Delivered"))
-                cssClass="delivered";
-            else if(order.getStatus().equals("Cancelled"))
-                cssClass="cancelled";
-            else if(order.getStatus().equals("Preparing"))
-                cssClass="preparing";
-            else
-                cssClass="out-for-delivery";
-        %>
-
-        <span class="order-status <%=cssClass%>">
-
+        <span class="order-status <%=statusClass%>">
             <%=order.getStatus()%>
-
         </span>
 
     </div>
@@ -194,45 +190,33 @@ if(orders != null && !orders.isEmpty()){
 
             <div class="order-meta-item">
                 <div class="label">Total Amount</div>
-
                 <div class="value total">
-
-                    ₹<%=order.getTotalAmount()%>
-
+                    ₹ <%=order.getTotalAmount()%>
                 </div>
             </div>
 
             <div class="order-meta-item">
-
-                <div class="label">Payment Method</div>
-
+                <div class="label">Payment</div>
                 <div class="value">
-
                     <%=order.getPaymentMethod()%>
-
                 </div>
-
             </div>
 
             <div class="order-meta-item">
-
                 <div class="label">Order Date</div>
-
                 <div class="value">
-
                     <%=order.getOrderDate()%>
-
                 </div>
-
             </div>
 
         </div>
 
         <div class="order-actions">
 
-            <a href="CartServlet?orderId=<%=order.getOrderId()%>">
-    <button class="btn-fill">View Details</button>
-</a>
+            <a href="OrderDetailsServlet?orderId=<%=order.getOrderId()%>">
+                <button class="">
+                </button>
+            </a>
 
         </div>
 
@@ -241,23 +225,18 @@ if(orders != null && !orders.isEmpty()){
 </div>
 
 <%
-
     }
 
-}else{
-
+}
+else{
 %>
 
-<h2 style="text-align:center;padding:80px;color:gray;">
-
+<h2 style="text-align:center;margin-top:80px;">
 No Orders Found
-
 </h2>
 
 <%
-
 }
-
 %>
 
 </div>

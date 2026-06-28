@@ -693,14 +693,14 @@ img {
 
 	<nav class="navbar">
 		<div class="nav-container">
-			<a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
+			<a href="home.jsp" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
 			<input type="checkbox" id="nav-toggle">
 			<ul class="nav-links">
-				<li><a href="home.html">Home</a></li>
-				<li><a href="home">Restaurants</a></li>
-				<li><a href="Orders.html">Orders</a></li>
+				<li><a href="home.jsp">Home</a></li>
+				<li><a href="RestaurantServlet">Restaurants</a></li>
+				<li><a href="OrderHistoryServlet">Orders</a></li>
 				<li><a href="Profile.html">Profile</a></li>
-				<li><a href="Cart.html" class="cart-link active"> <i
+				<li><a href="Cart.jsp" class="cart-link active"> <i
 						class="fa-solid fa-cart-shopping"></i> Cart
 				</a></li>
 				<li><a href="Login.html" class="btn-login">Login</a></li>

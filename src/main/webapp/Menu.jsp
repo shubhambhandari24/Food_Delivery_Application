@@ -633,7 +633,7 @@ img {
 	<!-- NAVBAR -->
 	<nav class="navbar">
 		<div class="nav-container">
-			<a href="home.html" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
+			<a href=home.jsp class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
 			<input type="checkbox" id="nav-toggle">
 			<ul class="nav-links">
 				<li><a href="home.html">Home</a></li>
