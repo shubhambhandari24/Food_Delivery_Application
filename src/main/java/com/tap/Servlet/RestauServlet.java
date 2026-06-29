@@ -1,6 +1,7 @@
 package com.tap.Servlet;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -25,22 +26,50 @@ public class RestauServlet extends HttpServlet {
             throws ServletException, IOException {
 
         RestaurantDAOimple rdao = new RestaurantDAOimple();
-        List<Restaurant> allRestaurants = rdao.getAllRestaurant();
+
+        // Get parameters
         String sort = req.getParameter("sort");
-        if (sort != null) {
-            switch (sort) {
-                case "rating":
-                    Collections.sort(allRestaurants, new SortByRatingDesc());
-                    break;
-                case "delivery":
-                    Collections.sort(allRestaurants, new SortByDeliveryTimeAsc());
-                    break;
-                case "name":
-                    Collections.sort(allRestaurants, new SortByNameAZ());
-                    break;
+        String cuisine = req.getParameter("cuisine");
+
+        // Fetch all restaurants
+        List<Restaurant> allRestaurants = rdao.getAllRestaurant();
+
+        // ==========================
+        // Filter by Cuisine
+        // ==========================
+        if (cuisine != null && !cuisine.isEmpty()) {
+
+            List<Restaurant> filteredRestaurants = new ArrayList<>();
+
+            for (Restaurant restaurant : allRestaurants) {
+
+                if (restaurant.getCulsinetype().equalsIgnoreCase(cuisine)) {
+                    filteredRestaurants.add(restaurant);
+                }
+
             }
+
+            allRestaurants = filteredRestaurants;
         }
 
+        // ==========================
+        // Sorting
+        // ==========================
+        if ("rating".equals(sort)) {
+
+            Collections.sort(allRestaurants, new SortByRatingDesc());
+
+        } else if ("delivery".equals(sort)) {
+
+            Collections.sort(allRestaurants, new SortByDeliveryTimeAsc());
+
+        } else if ("name".equals(sort)) {
+
+            Collections.sort(allRestaurants, new SortByNameAZ());
+
+        }
+
+        // Send data to JSP
         req.setAttribute("allRestaurants", allRestaurants);
 
         RequestDispatcher rd = req.getRequestDispatcher("Restaurants.jsp");

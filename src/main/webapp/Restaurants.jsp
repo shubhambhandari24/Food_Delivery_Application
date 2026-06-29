@@ -566,9 +566,9 @@ img {
 			<input type="checkbox" id="nav-toggle">
 			<ul class="nav-links">
 				<li><a href="home.jsp">Home</a></li>
-				<li><a href="Restaurants.jsp" class="active">Restaurants</a></li>
+				<li><a href="RestaurantServlet" class="active">Restaurants</a></li>
 				<li><a href="OrderHistoryServlet">Orders</a></li>
-				<li><a href="Profile.html">Profile</a></li>
+				<li><a href="Profile.jsp">Profile</a></li>
 				<li><a href="Cart.jsp" class="cart-link"><i
 						class="fa-solid fa-cart-shopping"></i> Cart<span
 						class="cart-badge">3</span></a></li>
@@ -610,20 +610,20 @@ img {
 				</select>
 			</div>
 			<div class="filter-chip">
-				<i class="fa-solid fa-bowl-food"></i> <select>
-					<option>All Cuisines</option>
-					<option>North Indian</option>
-					<option>Italian</option>
-					<option>Chinese</option>
-					<option>South Indian</option>
-					<option>Fast Food</option>
-				</select>
+				<i class="fa-solid fa-bowl-food"></i><select onchange="location=this.value;">
+    <option value="RestaurantServlet">All Cuisines</option>
+    <option value="RestaurantServlet?cuisine=North Indian">North Indian</option>
+    <option value="RestaurantServlet?cuisine=South Indian">South Indian</option>
+    <option value="RestaurantServlet?cuisine=Chinese">Chinese</option>
+    <option value="RestaurantServlet?cuisine=Italian">Italian</option>
+    <option value="RestaurantServlet?cuisine=Fast Food">Fast Food</option>
+</select>
 			</div>
 		</div>
 
 		<div class="results-head">
 			<h3>All Restaurants</h3>
-			<span>8 restaurants found</span>
+			<span></span>
 		</div>
 
 		<!-- RESTAURANT GRID -->
@@ -637,7 +637,7 @@ img {
 					<img src="<%=restaurant.getImagepath()%>"
 						alt="<%=restaurant.getName()%>"> <span
 						class="status-badge open">Open</span> <span class="rating-badge"><i
-						class="fa-solid fa-star"></i> 4.5</span>
+						class="fa-solid fa-star"></i> <%=restaurant.getRating() %></span>
 				</div>
 				<div class="card-body">
 					<h3><%=restaurant.getName()%></h3>

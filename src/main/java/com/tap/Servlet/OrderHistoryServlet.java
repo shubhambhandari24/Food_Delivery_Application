@@ -28,7 +28,7 @@ public class OrderHistoryServlet extends HttpServlet {
         HttpSession session = req.getSession();
 
         Customer customer =
-                (Customer) session.getAttribute("user");
+                (Customer) session.getAttribute("customer");
 
         if(customer==null) {
 

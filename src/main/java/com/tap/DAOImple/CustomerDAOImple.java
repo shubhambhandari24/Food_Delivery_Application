@@ -14,7 +14,7 @@ import com.tap.DAO.CustomerDAO;
 import com.tap.model.*;
 
 public class CustomerDAOImple implements CustomerDAO{
-	private static final String INSERT_QUERY="insert into customer (name, Email_id, address, password, role, logindate)"
+	private static final String INSERT_QUERY="insert into customer (name, Email_Id, address, password, role, logindate)"
 			+ "values(?,?,?,?,?,?)";
 	private static final String UPDATE_QUERY="update  customer set name=?, Email_Id=?, address=?, password=?, role=?, logindate=?"
 			+ " WHERE userId= ?";
@@ -155,7 +155,7 @@ public class CustomerDAOImple implements CustomerDAO{
 				Timestamp createddate = res.getTimestamp("createddate");
 				Timestamp logindate = res.getTimestamp("logindate");
 				c = new Customer(userId, name, Email_Id, address, password, role, createddate, logindate);
-				al.add(c);
+				
 
 			}
 

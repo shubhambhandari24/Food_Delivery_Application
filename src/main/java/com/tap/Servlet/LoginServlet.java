@@ -24,24 +24,18 @@ public class LoginServlet extends HttpServlet {
 
         HttpSession session = req.getSession();
 
-        // FIX 1: Verify the customer actually exists in the DB to avoid NullPointerException
+        
         if (customer != null) {
             String dbPassword = customer.getPassword();
-
-            // Verify the encrypted password match
             if (BCrypt.checkpw(password, dbPassword)) {
                 
-                // FIX 2: Store the entire Customer object under the key "user" 
-                // so CheckOutServlet can access customer.getUserId() successfully!
-                session.setAttribute("user", customer);
-                session.setAttribute("email", email); 
-                
+            	session.setAttribute("customer", customer);
+            	session.setAttribute("email", email);
                 resp.sendRedirect("home");
-                return; // Stop processing further
+                return; 
             }
         }
         
-        // If customer is null or password verification fails, drop back to login
         resp.sendRedirect("Login.html");
     }
 }

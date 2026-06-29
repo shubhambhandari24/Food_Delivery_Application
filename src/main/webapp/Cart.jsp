@@ -699,7 +699,7 @@ img {
 				<li><a href="home.jsp">Home</a></li>
 				<li><a href="RestaurantServlet">Restaurants</a></li>
 				<li><a href="OrderHistoryServlet">Orders</a></li>
-				<li><a href="Profile.html">Profile</a></li>
+				<li><a href="Profile.jsp">Profile</a></li>
 				<li><a href="Cart.jsp" class="cart-link active"> <i
 						class="fa-solid fa-cart-shopping"></i> Cart
 				</a></li>

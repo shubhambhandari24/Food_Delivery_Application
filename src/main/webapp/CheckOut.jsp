@@ -329,7 +329,7 @@ select.form-control {
 				<li><a href="home.html">Home</a></li>
 				<li><a href="home">Restaurants</a></li>
 				<li><a href="Orders.html">Orders</a></li>
-				<li><a href="Profile.html">Profile</a></li>
+				<li><a href="Profile.jsp">Profile</a></li>
 			</ul>
 		</div>
 	</nav>

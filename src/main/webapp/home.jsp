@@ -944,7 +944,7 @@ translateY
 				<li><a href="home" class="active">Home</a></li>
 				<li><a href=RestaurantServlet>Restaurants</a></li>
 				<li><a href="OrderHistoryServlet">Orders</a></li>
-				<li><a href="Profile.html">Profile</a></li>
+				<li><a href="Profile.jsp">Profile</a></li>
 				<li><a href="Cart.jsp" class="cart-link"><i
 						class="fa-solid fa-cart-shopping"></i> Cart<span
 						class="cart-badge">3</span></a></li>

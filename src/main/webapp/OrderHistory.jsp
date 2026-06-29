@@ -115,7 +115,7 @@ List<OrderTable> orders = (List<OrderTable>)request.getAttribute("orders");
       <li><a href="home.jsp">Home</a></li>
       <li><a href="RestaurantServlet">Restaurants</a></li>
       <li><a href="OrderHistoryServlet" class="active">Orders</a></li>
-      <li><a href="Profile.html">Profile</a></li>
+      <li><a href="Profile.jsp">Profile</a></li>
       <li><a href="Cart.jsp" class="cart-link"><i class="fa-solid fa-cart-shopping"></i> Cart<span class="cart-badge">3</span></a></li>
       <li><a href="Login.html" class="btn-login">Login</a></li>
       <li><a href="Signup.html" class="btn-signup">Sign Up</a></li>

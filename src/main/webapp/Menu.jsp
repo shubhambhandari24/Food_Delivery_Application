@@ -639,7 +639,7 @@ img {
 				<li><a href="home.html">Home</a></li>
 				<li><a href="restaurants.html" class="active">Restaurants</a></li>
 				<li><a href="orders.html">Orders</a></li>
-				<li><a href="profile.html">Profile</a></li>
+				<li><a href="Profile.jsp">Profile</a></li>
 				<li><a href="cart.html" class="cart-link"><i
 						class="fa-solid fa-cart-shopping"></i> Cart<span
 						class="cart-badge">3</span></a></li>
