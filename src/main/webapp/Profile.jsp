@@ -575,13 +575,13 @@ img {
 
 			<!-- SIDEBAR -->
 			<aside class="profile-sidebar">
-				<a href="profile.html" class="sidebar-link active"><i
+				<a href="Profile.jsp" class="sidebar-link active"><i
 					class="fa-solid fa-user"></i> My Profile</a> <a href="orders.html"
 					class="sidebar-link"><i class="fa-solid fa-bag-shopping"></i>
-					My Orders</a> <a href="cart.html" class="sidebar-link"><i
+					My Orders</a> <a href="CartServlet" class="sidebar-link"><i
 					class="fa-solid fa-cart-shopping"></i> My Cart</a> <a href="#"
 					class="sidebar-link"><i class="fa-solid fa-location-dot"></i>
-					Saved Addresses</a> <a href="login.html" class="sidebar-link danger"><i
+					Saved Addresses</a> <a href="Login.html" class="sidebar-link danger"><i
 					class="fa-solid fa-right-from-bracket"></i> Logout</a>
 			</aside>
 

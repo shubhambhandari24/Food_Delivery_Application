@@ -1,28 +1,36 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Order Confirmed | FoodieExpress</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link
+	href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 <style>
+
+/* ================= ORANGE LIGHT THEME ================= */
 :root {
 	--primary: #FF4B2B;
-	--primary-hover: #FFE5E0;
-	--dark: #121214;
-	--panel-bg: rgba(30, 30, 38, 0.95);
-	--bg: #1A1A22;
-	--white: #FFFFFF;
-	--gray: #A0A5B5;
-	--border: rgba(240, 229, 220, 0.08);
+	--primary-light: #FF8A3D;
+	--bg: #FFF7F3;
+	--panel-bg: #ffffff;
+	--text: #111;
+	--gray: #666;
+	--border: rgba(255, 75, 43, 0.15);
 	--radius-md: 18px;
-	--shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.5);
+	--shadow: 0 12px 30px rgba(255, 75, 43, 0.12);
 }
 
+/* ================= BASE ================= */
 * {
 	margin: 0;
 	padding: 0;
@@ -31,18 +39,18 @@
 
 body {
 	font-family: 'Inter', sans-serif;
-	background: var(--bg);
-	color: var(--white);
+	background: linear-gradient(135deg, #FFF7F3, #FFFFFF);
+	color: var(--text);
 	min-height: 100vh;
 	display: flex;
 	flex-direction: column;
 }
 
-/* NAVBAR */
+/* ================= NAVBAR ================= */
 .navbar {
 	width: 100%;
-	background: #1E1E26;
-	border-bottom: 1px solid var(--border);
+	background: #ffffff;
+	border-bottom: 2px solid rgba(255, 75, 43, 0.12);
 	position: fixed;
 	top: 0;
 	left: 0;
@@ -62,10 +70,9 @@ body {
 	font-family: 'Poppins';
 	font-size: 24px;
 	font-weight: 800;
-	color: var(--white);
 	display: flex;
-	align-items: center;
 	gap: 8px;
+	color: #111;
 	text-decoration: none;
 }
 
@@ -73,146 +80,146 @@ body {
 	color: var(--primary);
 }
 
-/* NAV LINKS / HISTORY BUTTON FORM */
 .nav-links {
 	display: flex;
 	align-items: center;
 }
 
 .btn-history {
-	padding: 9px 24px;
+	padding: 9px 22px;
 	background: transparent;
 	border: 1.5px solid var(--primary);
 	color: var(--primary);
 	border-radius: 50px;
-	font-family: 'Inter', sans-serif;
 	font-weight: 600;
-	font-size: 14px;
 	cursor: pointer;
-	transition: all 0.2s ease;
+	transition: 0.2s;
 }
 
 .btn-history:hover {
 	background: var(--primary);
-	color: var(--white);
+	color: #fff;
 }
 
-/* MAIN CONTENT AREA */
+/* ================= MAIN ================= */
 .success-container {
 	flex: 1;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 100px 24px 40px; /* Top padding accommodates fixed navbar */
+	padding: 120px 24px 40px;
 }
 
-/* SUCCESS CARD PANEL */
+/* ================= CARD ================= */
 .success-card {
 	background: var(--panel-bg);
 	border-radius: var(--radius-md);
 	border: 1px solid var(--border);
-	box-shadow: var(--shadow-lg);
+	box-shadow: var(--shadow);
 	width: 100%;
 	max-width: 760px;
 	padding: 60px 40px;
 	text-align: center;
 }
 
-/* CHECKMARK ICON wrapper */
+/* ================= ICON ================= */
 .icon-wrapper {
-	width: 72px;
-	height: 72px;
-	background: var(--primary);
-	color: var(--white);
+	width: 80px;
+	height: 80px;
+	background: linear-gradient(90deg, #FF4B2B, #FF8A3D);
+	color: #fff;
 	border-radius: 50%;
-	display: inline-flex;
+	display: flex;
 	align-items: center;
 	justify-content: center;
-	font-size: 32px;
-	margin-bottom: 24px;
-	box-shadow: 0 8px 24px rgba(255, 75, 43, 0.3);
+	font-size: 34px;
+	margin: 0 auto 25px;
+	box-shadow: 0 10px 25px rgba(255, 75, 43, 0.25);
 }
 
+/* ================= TEXT ================= */
 .success-card h1 {
 	font-family: 'Poppins';
-	font-size: 36px;
-	font-weight: 700;
+	font-size: 34px;
+	font-weight: 800;
 	margin-bottom: 12px;
-	letter-spacing: -0.5px;
 }
 
 .success-card p {
 	color: var(--gray);
 	font-size: 16px;
-	margin-bottom: 32px;
+	margin-bottom: 30px;
 }
 
-/* BUTTONS */
+/* ================= BUTTON ================= */
 .btn-home {
 	display: inline-block;
-	padding: 14px 36px;
-	background: #FFF0ED;
-	color: #FF4B2B;
-	border: none;
+	padding: 14px 34px;
+	background: linear-gradient(90deg, #FF4B2B, #FF8A3D);
+	color: #fff;
 	border-radius: 50px;
 	font-weight: 700;
-	font-size: 15px;
-	cursor: pointer;
 	text-decoration: none;
-	transition: background 0.2s, transform 0.2s;
+	transition: 0.2s;
+	box-shadow: 0 8px 20px rgba(255, 75, 43, 0.2);
 }
 
 .btn-home:hover {
-	background: var(--primary-hover);
-	transform: translateY(-1px);
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px rgba(255, 75, 43, 0.3);
 }
 
-/* FOOTER */
+/* ================= FOOTER ================= */
 .footer {
-	background: #121214;
-	padding: 24px 0;
+	background: #fff;
+	padding: 22px;
 	text-align: center;
-	border-top: 1px solid var(--border);
-}
-
-.footer-bottom {
+	border-top: 1px solid #eee;
 	font-size: 13px;
-	color: rgba(160, 165, 181, 0.4);
+	color: #777;
 }
 </style>
 </head>
+
 <body>
 
+	<!-- NAVBAR -->
 	<nav class="navbar">
 		<div class="nav-container">
-			<a href="home.jsp" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
-			
+			<a href="home.jsp" class="logo"> <i class="fa-solid fa-utensils"></i>Foodie<span>Express</span>
+			</a>
+
 			<div class="nav-links">
-				<form action="OrderHistoryServlet" method="get" style="margin: 0; padding: 0;">
+				<form action="OrderHistoryServlet" method="get">
 					<button type="submit" class="btn-history">
-						<i class="fa-solid fa-clock-rotate-left" style="margin-right: 6px;"></i>History
+						<i class="fa-solid fa-clock-rotate-left"></i> History
 					</button>
 				</form>
 			</div>
 		</div>
 	</nav>
 
+	<!-- SUCCESS SECTION -->
 	<div class="success-container">
-		<main class="success-card">
+
+		<div class="success-card">
+
 			<div class="icon-wrapper">
 				<i class="fa-solid fa-check"></i>
 			</div>
-			
+
 			<h1>Order Confirmed!</h1>
-			<p>Your order has been placed successfully.</p>
-			
+			<p>Your delicious order has been placed successfully 🎉</p>
+
 			<a href="home.html" class="btn-home">Back to Home</a>
-		</main>
+
+		</div>
+
 	</div>
 
-	<footer class="footer">
-		<p class="footer-bottom">© 2026 FoodieExpress. All rights reserved. Built as a Java Full Stack Project.</p>
-	</footer>
+	<!-- FOOTER -->
+	<footer class="footer"> © 2026 FoodieExpress. Built with Java
+		Full Stack Project </footer>
 
 </body>
 </html>

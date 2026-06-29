@@ -44,7 +44,7 @@ public class CheckOutServlet extends HttpServlet{
 	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
 		HttpSession session = req.getSession();
-Customer customer = (Customer)session.getAttribute("user");
+Customer customer = (Customer)session.getAttribute("customer");
 	Cart cart = (Cart)session.getAttribute("cart");
 		int restaurantId = (int)session.getAttribute("restaurantId");
 		Double totalAmount =(Double)session.getAttribute("finalAmt");
