@@ -1,905 +1,283 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
-<%@ page import="com.tap.model.Cart , com.tap.model.CartItem"%>
+<%@page import="com.tap.model.Cart"%>
+<%@page import="com.tap.model.CartItem"%>
+<%@page import="java.util.Map"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%
+  Cart cart = (Cart) session.getAttribute("cart");
+  Integer restaurantId = (Integer) session.getAttribute("restaurantId");
+  double grandTotal = 0;
+%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cart | FoodieExpress</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link
-	href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
-	rel="stylesheet">
-<link rel="stylesheet"
-	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-
-/* ========================================
-   ROOT VARIABLES  —  identical to home.html
-   ======================================== */
-:root {
-	--primary: #FF4B2B;
-	--primary-dark: #E03A1A;
-	--primary-light: #FF8A3D;
-	--secondary: #FFC107;
-	--dark: #1F2937;
-	--gray: #6B7280;
-	--gray-light: #9CA3AF;
-	--bg: #FFF9F5;
-	--white: #FFFFFF;
-	--success: #1BA672;
-	--danger: #E23744;
-	--border: #F0E5DC;
-	--radius-sm: 10px;
-	--radius-md: 18px;
-	--radius-lg: 28px;
-	--shadow-sm: 0 2px 10px rgba(31, 41, 55, .06);
-	--shadow-md: 0 10px 30px rgba(31, 41, 55, .1);
-	--shadow-lg: 0 20px 50px rgba(31, 41, 55, .16);
-}
-
-* {
-	margin: 0;
-	padding: 0;
-	box-sizing: border-box;
-}
-
-body {
-	font-family: 'Inter', sans-serif;
-	background: var(--bg);
-	color: var(--dark);
-	line-height: 1.6;
-}
-
-h1, h2, h3, h4 {
-	font-family: 'Poppins', sans-serif;
-}
-
-a {
-	text-decoration: none;
-	color: inherit;
-}
-
-ul {
-	list-style: none;
-}
-
-img {
-	max-width: 100%;
-	display: block;
-}
-
-.container {
-	max-width: 1200px;
-	margin: 0 auto;
-	padding: 0 24px;
-}
-
-/* ========================================
-   NAVBAR  —  identical to home.html
-   ======================================== */
-.navbar {
-	position: sticky;
-	top: 0;
-	z-index: 1000;
-	background: var(--white);
-	box-shadow: var(--shadow-sm);
-}
-
-.nav-container {
-	max-width: 1200px;
-	margin: 0 auto;
-	padding: 14px 24px;
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.logo {
-	font-family: 'Poppins';
-	font-size: 24px;
-	font-weight: 800;
-	color: var(--dark);
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-
-.logo i {
-	color: var(--primary);
-}
-
-.logo span {
-	color: var(--primary);
-}
-
-#nav-toggle {
-	display: none;
-}
-
-.nav-links {
-	display: flex;
-	align-items: center;
-	gap: 30px;
-}
-
-.nav-links a {
-	font-weight: 600;
-	font-size: 15px;
-	color: var(--dark);
-	position: relative;
-	padding: 6px 0;
-	transition: color .2s;
-}
-
-.nav-links a:hover, .nav-links a.active {
-	color: var(--primary);
-}
-
-.nav-links a.active::after {
-	content: '';
-	position: absolute;
-	bottom: -4px;
-	left: 0;
-	width: 100%;
-	height: 3px;
-	background: var(--primary);
-	border-radius: 2px;
-}
-
-.btn-login {
-	padding: 9px 20px !important;
-	border: 2px solid var(--primary) !important;
-	border-radius: 50px !important;
-	color: var(--primary) !important;
-}
-
-.btn-login:hover {
-	background: var(--primary) !important;
-	color: #fff !important;
-}
-
-.btn-signup {
-	padding: 9px 20px !important;
-	background: linear-gradient(135deg, var(--primary), var(--primary-light))
-		!important;
-	color: #fff !important;
-	border-radius: 50px !important;
-	box-shadow: 0 6px 16px rgba(255, 75, 43, .35);
-}
-
-.btn-signup:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 10px 22px rgba(255, 75, 43, .45);
-}
-
-.cart-link {
-	position: relative;
-	display: flex;
-	align-items: center;
-	gap: 6px;
-}
-
-.cart-badge {
-	position: absolute;
-	top: -9px;
-	right: -14px;
-	background: var(--secondary);
-	color: var(--dark);
-	font-size: 11px;
-	font-weight: 700;
-	padding: 1px 6px;
-	border-radius: 50px;
-}
-
-.hamburger {
-	display: none;
-	font-size: 22px;
-	cursor: pointer;
-	color: var(--dark);
-}
-
-@media ( max-width :768px) {
-	.nav-links {
-		position: fixed;
-		top: 64px;
-		left: 0;
-		right: 0;
-		background: #fff;
-		flex-direction: column;
-		align-items: flex-start;
-		padding: 20px 24px;
-		gap: 18px;
-		box-shadow: var(--shadow-md);
-		transform: translateY(-150%);
-		opacity: 0;
-		transition: .3s;
-		z-index: 999;
-	}
-	#nav-toggle:checked ~ .nav-links {
-		transform: translateY(0);
-		opacity: 1;
-	}
-	.hamburger {
-		display: block;
-	}
-}
-
-/* ========================================
-   PAGE HEADER
-   ======================================== */
-.page-header {
-	background: linear-gradient(135deg, #FF4B2B, #FF8A3D);
-	padding: 46px 0;
-	color: #fff;
-}
-
-.page-header h1 {
-	font-size: 32px;
-	font-weight: 800;
-	margin-bottom: 6px;
-}
-
-.page-header p {
-	opacity: .92;
-	font-size: 14.5px;
-}
-
-/* ========================================
-   CART SECTION
-   ======================================== */
-.cart-section {
-	padding: 50px 0 80px;
-}
-
-/* ========================================
-   CART CARD
-   ======================================== */
-.cart-card {
-	background: var(--white);
-	border-radius: var(--radius-md);
-	box-shadow: var(--shadow-md);
-	border: 1px solid var(--border);
-	overflow: hidden;
-}
-
-.cart-card-header {
-	padding: 22px 28px;
-	border-bottom: 1px solid var(--border);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-}
-
-.cart-card-header h2 {
-	font-size: 20px;
-	font-weight: 800;
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-
-.cart-card-header h2 i {
-	color: var(--primary);
-}
-
-.items-pill {
-	background: linear-gradient(135deg, var(--primary), var(--primary-light));
-	color: #fff;
-	font-size: 12px;
-	font-weight: 700;
-	padding: 4px 16px;
-	border-radius: 50px;
-	letter-spacing: .4px;
-}
-
-/* ========================================
-   TABLE
-   ======================================== */
-.cart-table {
-	width: 100%;
-	border-collapse: collapse;
-}
-
-/* Head */
-.cart-table thead tr {
-	background: #FFF3EE;
-}
-
-.cart-table thead th {
-	padding: 14px 22px;
-	text-align: left;
-	font-size: 11.5px;
-	font-weight: 700;
-	letter-spacing: .9px;
-	text-transform: uppercase;
-	color: var(--gray);
-	border-bottom: 1px solid var(--border);
-}
-
-.cart-table thead th.c {
-	text-align: center;
-}
-
-/* Body rows */
-.cart-table tbody tr {
-	border-bottom: 1px solid var(--border);
-	transition: background .2s;
-}
-
-.cart-table tbody tr:last-child {
-	border-bottom: none;
-}
-
-.cart-table tbody tr:hover {
-	background: #FFFAF7;
-}
-
-.cart-table td {
-	padding: 20px 22px;
-	vertical-align: middle;
-}
-
-.cart-table td.c {
-	text-align: center;
-}
-
-/* ── Item cell ── */
-.item-cell {
-	display: flex;
-	align-items: center;
-	gap: 16px;
-}
-
-.item-thumb {
-	width: 66px;
-	height: 66px;
-	border-radius: 12px;
-	object-fit: cover;
-	flex-shrink: 0;
-	border: 2px solid var(--border);
-}
-
-.item-info {
-	display: flex;
-	flex-direction: column;
-	gap: 5px;
-}
-
-.item-name {
-	font-family: 'Poppins';
-	font-size: 16px;
-	font-weight: 700;
-	color: var(--dark);
-}
-
-.item-cat {
-	display: inline-flex;
-	align-items: center;
-	gap: 5px;
-	background: #FFF3EE;
-	color: var(--primary-dark);
-	font-size: 11.5px;
-	font-weight: 700;
-	padding: 3px 11px;
-	border-radius: 50px;
-	width: fit-content;
-}
-
-/* ── Price / Total ── */
-.price-val {
-	font-weight: 700;
-	font-size: 15px;
-	color: var(--primary);
-	font-family: 'Poppins';
-}
-
-.total-val {
-	font-weight: 800;
-	font-size: 15px;
-	color: var(--dark);
-	font-family: 'Poppins';
-}
-
-/* ── Quantity controls ── */
-.qty-wrap {
-	display: inline-flex;
-	align-items: center;
-	border: 2px solid var(--border);
-	border-radius: 50px;
-	overflow: hidden;
-	background: var(--bg);
-}
-
-.qty-btn {
-	width: 36px;
-	height: 36px;
-	border: none;
-	cursor: pointer;
-	background: transparent;
-	color: var(--gray);
-	font-size: 13px;
-	font-weight: 700;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transition: .2s;
-}
-
-.qty-btn:hover {
-	background: var(--primary);
-	color: #fff;
-}
-
-.qty-num {
-	min-width: 40px;
-	text-align: center;
-	font-family: 'Poppins';
-	font-size: 15px;
-	font-weight: 700;
-	color: var(--dark);
-	border-left: 1px solid var(--border);
-	border-right: 1px solid var(--border);
-	padding: 0 4px;
-	line-height: 36px;
-}
-
-/* ── Remove button ── */
-.btn-remove {
-	background: transparent;
-	border: 1.5px solid var(--danger);
-	color: var(--danger);
-	padding: 7px 18px;
-	border-radius: 50px;
-	font-size: 12.5px;
-	font-weight: 700;
-	cursor: pointer;
-	transition: .2s;
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	white-space: nowrap;
-}
-
-.btn-remove:hover {
-	background: var(--danger);
-	color: #fff;
-}
-
-/* ========================================
-   GRAND TOTAL ROW
-   ======================================== */
-.grand-total-row {
-	background: #FFF3EE !important;
-}
-
-.grand-total-row td {
-	padding: 22px 22px;
-	border-top: 2px solid var(--primary) !important;
-}
-
-.grand-label {
-	font-family: 'Poppins';
-	font-size: 17px;
-	font-weight: 800;
-	color: var(--dark);
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-
-.grand-label i {
-	color: var(--primary);
-}
-
-.grand-amount {
-	font-family: 'Poppins';
-	font-size: 22px;
-	font-weight: 800;
-	color: var(--primary);
-}
-
-/* ========================================
-   BOTTOM ACTIONS
-   ======================================== */
-.cart-actions {
-	padding: 22px 28px;
-	border-top: 1px solid var(--border);
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	flex-wrap: wrap;
-	gap: 14px;
-}
-
-.btn-add-more {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 11px 24px;
-	border: 2px solid var(--primary);
-	border-radius: 50px;
-	color: var(--primary);
-	font-weight: 700;
-	font-size: 14px;
-	background: transparent;
-	transition: .25s;
-	cursor: pointer;
-}
-
-.btn-add-more:hover {
-	background: var(--primary);
-	color: #fff;
-	transform: translateY(-2px);
-}
-
-.btn-checkout {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	padding: 12px 30px;
-	background: linear-gradient(135deg, var(--primary), var(--primary-light));
-	border: none;
-	border-radius: 50px;
-	color: #fff;
-	font-weight: 700;
-	font-size: 14px;
-	box-shadow: 0 8px 20px rgba(255, 75, 43, .38);
-	transition: .25s;
-	cursor: pointer;
-}
-
-.btn-checkout:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 12px 28px rgba(255, 75, 43, .50);
-}
-
-/* ========================================
-   FOOTER  —  identical to Restaurants.jsp
-   ======================================== */
-.footer {
-	background: var(--dark);
-	color: #fff;
-	padding: 55px 0 20px;
-	margin-top: 30px;
-}
-
-.footer-grid {
-	display: grid;
-	grid-template-columns: 2fr 1fr 1fr 1fr;
-	gap: 40px;
-	padding-bottom: 30px;
-	border-bottom: 1px solid rgba(255, 255, 255, .1);
-}
-
-.footer h4 {
-	font-size: 16px;
-	margin-bottom: 16px;
-}
-
-.footer-about p {
-	color: #D1D5DB;
-	font-size: 14px;
-	margin-top: 10px;
-}
-
-.footer ul li {
-	margin-bottom: 10px;
-}
-
-.footer ul li a {
-	color: #D1D5DB;
-	font-size: 14px;
-	transition: .2s;
-}
-
-.footer ul li a:hover {
-	color: var(--secondary);
-}
-
-.footer-logo {
-	font-family: 'Poppins';
-	font-size: 22px;
-	font-weight: 800;
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-
-.footer-logo i {
-	color: var(--primary-light);
-}
-
-.social-icons {
-	display: flex;
-	gap: 12px;
-	margin-top: 18px;
-}
-
-.social-icons a {
-	width: 36px;
-	height: 36px;
-	border-radius: 50%;
-	background: rgba(255, 255, 255, .1);
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transition: .2s;
-}
-
-.social-icons a:hover {
-	background: var(--primary);
-	transform: translateY(-3px);
-}
-
-.footer-bottom {
-	text-align: center;
-	padding-top: 20px;
-	font-size: 13px;
-	color: #9CA3AF;
-}
-
-@media ( max-width :900px) {
-	.footer-grid {
-		grid-template-columns: 1fr 1fr;
-	}
-}
-
-@media ( max-width :600px) {
-	.footer-grid {
-		grid-template-columns: 1fr;
-	}
-}
-
-/* ========================================
-   RESPONSIVE — cart table
-   ======================================== */
-@media ( max-width :700px) {
-	.page-header h1 {
-		font-size: 24px;
-	}
-	.cart-table thead {
-		display: none;
-	}
-	.cart-table tbody tr {
-		display: block;
-		padding: 14px 0;
-		border-bottom: 1px solid var(--border);
-	}
-	.cart-table td {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		padding: 8px 16px;
-		border: none;
-	}
-	.cart-table td::before {
-		content: attr(data-label);
-		font-size: 11px;
-		font-weight: 700;
-		text-transform: uppercase;
-		color: var(--gray-light);
-		letter-spacing: .6px;
-	}
-	.grand-total-row td {
-		display: flex;
-		justify-content: space-between;
-	}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart — FoodieExpress</title>
+  <meta name="description" content="Review your cart items and proceed to checkout.">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #111111;
+      --surface: #1A1A1A;
+      --surface-elevated: #222222;
+      --text-primary: #FFFFFF;
+      --text-secondary: #999999;
+      --text-muted: #666666;
+      --accent: #E23744;
+      --accent-hover: #c62f3b;
+      --border: rgba(255,255,255,0.08);
+      --border-hover: rgba(255,255,255,0.15);
+      --success: #48c479;
+      --warning: #f0ad4e;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text-primary); font-family: 'SamsungOne', 'Samsung Sharp Sans', 'Plus Jakarta Sans', sans-serif; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; -webkit-font-smoothing: antialiased; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Navbar ── */
+    .navbar { position: sticky; top: 0; z-index: 1000; background: rgba(17,17,17,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+    .nav-logo { font-family: 'SamsungOne', 'Samsung Sharp Sans', 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--text-primary); }
+    .nav-logo span { color: var(--accent); }
+    .nav-menu { list-style: none; display: flex; gap: 32px; align-items: center; }
+    .nav-link { font-size: 0.9rem; font-weight: 500; color: var(--text-secondary); transition: color 0.2s; padding: 8px 0; }
+    .nav-link:hover { color: var(--text-primary); }
+    .nav-link.active { color: var(--accent); position: relative; }
+    .nav-link.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--accent); border-radius: 1px; }
+
+    /* ── Cart Layout ── */
+    .cart-container { max-width: 800px; margin: 0 auto; width: 100%; padding: 100px 24px 80px; flex: 1; }
+    .cart-title { font-weight: 800; font-size: 2.4rem; color: var(--text-primary); margin-bottom: 12px; }
+    .cart-subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 32px; }
+
+    /* ── Cart Item Card ── */
+    .cart-item { background: #1e1e1e; border-radius: 16px; border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--accent); padding: 24px 24px 24px 28px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; transition: all 0.25s; }
+    .cart-item:hover { border-color: rgba(255,255,255,0.12); border-left-color: var(--accent); background: #232323; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name { font-weight: 600; font-size: 1.05rem; color: var(--text-primary); margin-bottom: 4px; }
+    .cart-item-meta { color: var(--text-secondary); font-size: 0.85rem; }
+
+    .cart-item-actions { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+
+    /* ── Quantity Controls (pill) ── */
+    .qty-control { display: flex; align-items: center; border: 1px solid rgba(226,55,68,0.25); border-radius: 10px; overflow: hidden; }
+    .qty-btn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(226,55,68,0.08); color: var(--accent); font-size: 1.1rem; transition: background 0.2s; text-decoration: none; font-weight: 700; }
+    .qty-btn:hover { background: rgba(226,55,68,0.18); }
+    .qty-value { width: 40px; text-align: center; font-weight: 700; font-size: 0.95rem; background: transparent; color: var(--text-primary); line-height: 36px; }
+
+    .cart-item-total { font-weight: 700; font-size: 1.15rem; color: var(--accent); white-space: nowrap; }
+    .cart-item-remove { color: var(--text-muted); font-size: 1.2rem; transition: color 0.2s; line-height: 1; }
+    .cart-item-remove:hover { color: var(--accent); }
+
+    /* ── Order Summary ── */
+    .order-summary { background: linear-gradient(135deg, #1a1a1a 0%, #1f1f1f 100%); border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); padding: 32px; margin-top: 32px; box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+    .summary-header { font-weight: 700; font-size: 1.1rem; color: var(--text-primary); margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; color: var(--text-secondary); font-size: 0.95rem; }
+    .summary-divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+    .summary-total { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 1.3rem; color: var(--text-primary); padding: 8px 0; }
+    .summary-total span:last-child { color: var(--accent); }
+
+    .cta-btn { display: block; width: 100%; background: linear-gradient(135deg, #E23744 0%, #c62f3b 100%); color: white; padding: 18px; border-radius: 14px; font-weight: 700; font-size: 1.05rem; text-align: center; margin-top: 24px; transition: all 0.25s; letter-spacing: 0.02em; box-shadow: 0 4px 16px rgba(226,55,68,0.2); }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(226,55,68,0.35); }
+
+    .add-more { display: block; text-align: center; color: var(--text-secondary); font-size: 0.9rem; margin-top: 16px; transition: color 0.2s; }
+    .add-more:hover { color: var(--accent); }
+
+    /* ── Empty State ── */
+    .empty-state { text-align: center; padding: 100px 24px; }
+    .empty-state-icon { font-size: 4rem; margin-bottom: 20px; }
+    .empty-state h2 { font-weight: 800; font-size: 1.5rem; margin-bottom: 8px; }
+    .empty-state p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 24px; }
+    .empty-state a { color: var(--accent); font-weight: 600; }
+
+            /* ── Rich Footer ── */
+        .footer, .site-footer {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            background: rgba(17,17,17,0.5);
+            padding: 60px 40px 24px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        .footer-brand {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+        }
+        .footer-brand p {
+            line-height: 1.6;
+        }
+        .footer-links {
+            display: flex;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .footer-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-col h4 {
+            color: var(--text-primary);
+            font-family: 'SamsungOne', 'Samsung Sharp Sans', 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        .footer-col a {
+            transition: color 0.2s;
+        }
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                gap: 32px;
+            }
+            .footer-links {
+                gap: 40px;
+                justify-content: space-between;
+            }
+        }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .navbar { padding: 0 16px; }
+      .nav-menu { gap: 16px; }
+      .cart-container { padding: 80px 16px 60px; }
+      .cart-title { font-size: 1.8rem; }
+      .cart-item { flex-direction: column; align-items: stretch; gap: 12px; }
+      .cart-item-actions { justify-content: space-between; }
+    }
+  </style>
 </head>
 <body>
 
-	<nav class="navbar">
-		<div class="nav-container">
-			<a href="home.jsp" class="logo"><i class="fa-solid fa-utensils"></i>Foodie<span>Express</span></a>
-			<input type="checkbox" id="nav-toggle">
-			<ul class="nav-links">
-				<li><a href="home.jsp">Home</a></li>
-				<li><a href="RestaurantServlet">Restaurants</a></li>
-				<li><a href="OrderHistoryServlet">Orders</a></li>
-				<li><a href="Profile.jsp">Profile</a></li>
-				<li><a href="Cart.jsp" class="cart-link active"> <i
-						class="fa-solid fa-cart-shopping"></i> Cart
-				</a></li>
-				<li><a href="Login.html" class="btn-login">Login</a></li>
-				<li><a href="Signup.html" class="btn-signup">Sign Up</a></li>
-			</ul>
-			<label for="nav-toggle" class="hamburger"><i
-				class="fa-solid fa-bars"></i></label>
-		</div>
-	</nav>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="home" class="nav-logo">Foodie<span>Express</span></a>
+    <ul class="nav-menu">
+      <li><a href="home" class="nav-link">Home</a></li>
+      <li><a href="RestaurantServlet" class="nav-link">Restaurants</a></li>
+      <li><a href="Cart.jsp" class="nav-link active">Cart</a></li>
+      <li><a href="OrderHistoryServlet" class="nav-link">My Orders</a></li>
+      <li><a href="Profile.jsp" class="nav-link">Profile</a></li>
+      <li><a href="Logout.jsp" class="nav-link">Logout</a></li>
+    </ul>
+  </nav>
 
-	<header class="page-header">
-		<div class="container">
-			<h1>Your Cart</h1>
-			<p>Review your selected food items</p>
-		</div>
-	</header>
+  <div class="cart-container">
+    <h1 class="cart-title">Your Cart</h1>
 
-	<%
-	Cart cart = (Cart) session.getAttribute("cart");
-	Integer restaurantId = (Integer) session.getAttribute("restaurantId");
-	if (cart != null && !cart.getItems().values().isEmpty()) {
-		double grandTotal = 0;
-	%>
+    <% if(cart != null && !cart.getItems().isEmpty()) { %>
 
-	<section class="cart-section">
-		<div class="container">
-			<div class="cart-card">
+      <% for(CartItem item : cart.getItems().values()) {
+           grandTotal += item.getgrandTotal();
+      %>
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <div class="cart-item-name"><%= item.getName() %></div>
+            <div class="cart-item-meta">&#8377;<%= String.format("%.0f", item.getPrice()) %> &times; <%= item.getQuantity() %></div>
+          </div>
+          <div class="cart-item-actions">
+            <div class="qty-control">
+              <a href="CartServlet?action=update&menuId=<%= item.getMenuId() %>&restaurantId=<%= item.getRestaurantId() %>&quantity=<%= item.getQuantity() - 1 %>" class="qty-btn">&minus;</a>
+              <span class="qty-value"><%= item.getQuantity() %></span>
+              <a href="CartServlet?action=update&menuId=<%= item.getMenuId() %>&restaurantId=<%= item.getRestaurantId() %>&quantity=<%= item.getQuantity() + 1 %>" class="qty-btn">&plus;</a>
+            </div>
+            <span class="cart-item-total">&#8377;<%= String.format("%.0f", item.getgrandTotal()) %></span>
+            <a href="CartServlet?action=delete&menuId=<%= item.getMenuId() %>&restaurantId=<%= item.getRestaurantId() %>&quantity=0" class="cart-item-remove" title="Remove">&times;</a>
+          </div>
+        </div>
+      <% } %>
 
-				<div class="cart-card-header">
-					<h2>
-						<i class="fa-solid fa-bag-shopping"></i> Order Items
-					</h2>
-					<span class="items-pill"><%=cart.getItems().size()%> Items</span>
-				</div>
+      <!-- Order Summary -->
+      <div class="order-summary">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>&#8377;<%= String.format("%.0f", grandTotal) %></span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <span>&#8377;40</span>
+        </div>
+        <div class="summary-row">
+          <span>Platform Fee</span>
+          <span>&#8377;10</span>
+        </div>
+        <hr class="summary-divider">
+        <div class="summary-total">
+          <span>Total</span>
+          <span>&#8377;<%= String.format("%.0f", grandTotal + 50) %></span>
+        </div>
+        <a href="CheckOut.jsp" class="cta-btn">Proceed to Checkout</a>
+        <a href="MenuServlet?restaurantId=<%= restaurantId %>" class="add-more">+ Add more items</a>
+      </div>
 
-				<table class="cart-table">
-					<thead>
-						<tr>
-							<th>Item</th>
-							<th>Price</th>
-							<th>Total</th>
-							<th class="c">Quantity</th>
-							<th class="c">Action</th>
-						</tr>
-					</thead>
-					<tbody>
+    <% } else { %>
 
-						<%
-						for (CartItem item : cart.getItems().values()) {
-							grandTotal = grandTotal + item.getgrandTotal();
-						%>
-						<tr>
-							<td data-label="Item">
-								<div class="item-cell">
-									<div class="item-info">
-										<span class="item-name"><%=item.getName()%></span>
-									</div>
-								</div>
-							</td>
-							<td data-label="Price"><span class="price-val">₹<%=item.getPrice()%></span></td>
-							<td data-label="Total"><span class="total-val">₹<%=item.getgrandTotal()%></span></td>
-							<td data-label="Quantity" class="c">
-								<div class="qty-wrap">
-									<form action="CartServlet" method="post"
-										style="display: inline; margin: 0; padding: 0;">
-										<input type="hidden" name="menuId"
-											value="<%=item.getMenuId()%>"> <input type="hidden"
-											name="restaurantId" value="<%=restaurantId%>"> <input
-											type="hidden" name="action" value="update"> <input
-											type="hidden" name="quantity"
-											value="<%=item.getQuantity() - 1%>">
-										<button class="qty-btn" type="submit"
-											title="Decrease quantity">
-											<i class="fa-solid fa-minus"></i>
-										</button>
-									</form>
+      <!-- Empty State -->
+      <div class="empty-state">
+        <div class="empty-state-icon">🛒</div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything yet. Start exploring!</p>
+        <a href="home">Browse Restaurants</a>
+      </div>
 
-									<span class="qty-num"><%=item.getQuantity()%></span>
+    <% } %>
+  </div>
 
-									<form action="CartServlet" method="post"
-										style="display: inline; margin: 0; padding: 0;">
-										<input type="hidden" name="menuId"
-											value="<%=item.getMenuId()%>"> <input type="hidden"
-											name="restaurantId" value="<%=restaurantId%>"> <input
-											type="hidden" name="action" value="update"> <input
-											type="hidden" name="quantity"
-											value="<%=item.getQuantity() + 1%>">
-										<button class="qty-btn" type="submit"
-											title="Increase quantity">
-											<i class="fa-solid fa-plus"></i>
-										</button>
-									</form>
-								</div>
-								<form action="CartServlet">
-									<input type="hidden" name="menuId"
-										value="<%=item.getMenuId()%>"> <input type="hidden"
-										name="restaurantId" value="<%=restaurantId%>"> <input
-										type="hidden" name="action" value="delete">
-									<td data-label="Action" class="c"><a href=".empty-cart"><button
-												class="btn-remove">
-												<i class="fa-solid fa-trash-can"></i> Remove
-											</button></a>
-								</form>
-
-							</td>
-
-
-
-
-
-						</tr>
-
-						<%
-						}
-						%>
-
-					</tbody>
-
-					<tfoot>
-						<tr class="grand-total-row">
-							<td colspan="2"><span class="grand-label"><i
-									class="fa-solid fa-receipt"></i> Grand Total</span></td>
-							<td><span class="grand-amount">₹<%=grandTotal%></span></td>
-							<td></td>
-							<td></td>
-						</tr>
-					</tfoot>
-
-				</table>
-
-				<div class="cart-actions">
-					<a href="MenuServlet?restaurantId=<%=restaurantId%>"
-						class="btn-add-more"> <i class="fa-solid fa-plus"></i> Add
-						More Items
-					</a> <a href="CheckOut.jsp" class="btn-checkout"> <i
-						class="fa-solid fa-lock"></i> Proceed to Checkout
-					</a>
-				</div>
-
-			</div>
-			<%
-			} else {
-			%>
-			<div class="empty-cart" style="text-align: center; padding: 50px 0;">
-				<h2>Your Cart Is Empty</h2>
-				<p>Please add some new items from the menu</p>
-				<br> <a class="btn-checkout" href="home">Browse more!!</a>
-			</div>
-			<%
-			}
-			%>
-		</div>
-	</section>
-
-	<footer class="footer">
-		<div class="container">
-			<div class="footer-grid">
-				<div class="footer-about">
-					<div class="footer-logo">
-						<i class="fa-solid fa-utensils"></i> FoodieExpress
-					</div>
-					<p>Your favorite food, delivered fast. Discover the best
-						restaurants in your city, all in one place.</p>
-					<div class="social-icons">
-						<a href="#"><i class="fa-brands fa-facebook-f"></i></a> <a
-							href="#"><i class="fa-brands fa-instagram"></i></a> <a href="#"><i
-							class="fa-brands fa-twitter"></i></a> <a href="#"><i
-							class="fa-brands fa-linkedin-in"></i></a>
-					</div>
-				</div>
-				<div>
-					<h4>Company</h4>
-					<ul>
-						<li><a href="#">About Us</a></li>
-						<li><a href="#">Careers</a></li>
-						<li><a href="#">Partner With Us</a></li>
-					</ul>
-				</div>
-				<div>
-					<h4>For Customers</h4>
-					<ul>
-						<li><a href="home">Restaurants</a></li>
-						<li><a href="Orders.html">My Orders</a></li>
-						<li><a href="Cart.html">My Cart</a></li>
-					</ul>
-				</div>
-				<div>
-					<h4>Get Help</h4>
-					<ul>
-						<li><a href="#">Contact Us</a></li>
-						<li><a href="#">FAQs</a></li>
-						<li><a href="#">Terms &amp; Privacy</a></li>
-					</ul>
-				</div>
-			</div>
-			<p class="footer-bottom">© 2026 FoodieExpress. All rights
-				reserved. Built as a Java Full Stack Project.</p>
-		</div>
-	</footer>
+      <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="nav-logo" style="margin-bottom: 16px;">Foodie<span style="color:var(--accent);">Express</span></div>
+                <p>Delivering your favorite meals, right to your doorstep. Fresh, fast, and reliable.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Terms & Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <a href="#">Help & Support</a>
+                    <a href="#">Partner with us</a>
+                    <a href="#">Ride with us</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 FoodieExpress. All rights reserved.
+        </div>
+    </footer>
 
 </body>
 </html>
