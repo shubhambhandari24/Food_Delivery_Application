@@ -26,17 +26,9 @@ public class RestauServlet extends HttpServlet {
             throws ServletException, IOException {
 
         RestaurantDAOimple rdao = new RestaurantDAOimple();
-
-        // Get parameters
         String sort = req.getParameter("sort");
         String cuisine = req.getParameter("cuisine");
-
-        // Fetch all restaurants
         List<Restaurant> allRestaurants = rdao.getAllRestaurant();
-
-        // ==========================
-        // Filter by Cuisine
-        // ==========================
         if (cuisine != null && !cuisine.isEmpty()) {
 
             List<Restaurant> filteredRestaurants = new ArrayList<>();
@@ -51,10 +43,6 @@ public class RestauServlet extends HttpServlet {
 
             allRestaurants = filteredRestaurants;
         }
-
-        // ==========================
-        // Sorting
-        // ==========================
         if ("rating".equals(sort)) {
 
             Collections.sort(allRestaurants, new SortByRatingDesc());
@@ -68,8 +56,6 @@ public class RestauServlet extends HttpServlet {
             Collections.sort(allRestaurants, new SortByNameAZ());
 
         }
-
-        // Send data to JSP
         req.setAttribute("allRestaurants", allRestaurants);
 
         RequestDispatcher rd = req.getRequestDispatcher("Restaurants.jsp");

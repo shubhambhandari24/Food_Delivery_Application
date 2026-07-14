@@ -59,12 +59,28 @@
             margin-top:12px;
         }
 
-        /* ── Filter Bar ── */
-        .filter-bar {
-            max-width:900px;
+        /* ── Controls (Filter & Sort) ── */
+        .controls-container {
+            max-width:1200px;
             margin:0 auto 40px;
             padding:0 40px;
-            text-align:center;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:20px;
+        }
+        .filter-bar, .sort-bar {
+            display:flex;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:8px;
+        }
+        .sort-bar span {
+            color:var(--text-secondary);
+            font-size:0.9rem;
+            font-weight:600;
+            margin-right:4px;
         }
         .filter-btn {
             display:inline-block;
@@ -221,20 +237,31 @@
         <p>Discover your next favorite meal</p>
     </div>
 
-    <!-- Filter Bar -->
-    <div class="filter-bar">
-        <a href="RestaurantServlet" class="filter-btn">All</a>
-        <% java.util.LinkedHashSet<String> cuisines = new java.util.LinkedHashSet<>();
-           if (allRestaurants != null) {
-               for (Restaurant r : allRestaurants) {
-                   if (r.getCulsinetype() != null) {
-                       cuisines.add(r.getCulsinetype());
+    <!-- Controls (Filter & Sort) -->
+    <div class="controls-container">
+        <!-- Filter Bar -->
+        <div class="filter-bar">
+            <a href="RestaurantServlet" class="filter-btn">All</a>
+            <% java.util.LinkedHashSet<String> cuisines = new java.util.LinkedHashSet<>();
+               if (allRestaurants != null) {
+                   for (Restaurant r : allRestaurants) {
+                       if (r.getCulsinetype() != null) {
+                           cuisines.add(r.getCulsinetype());
+                       }
                    }
                }
-           }
-           for (String cuisine : cuisines) { %>
-            <a href="RestaurantServlet?cuisine=<%= cuisine %>" class="filter-btn"><%= cuisine %></a>
-        <% } %>
+               for (String cuisine : cuisines) { %>
+                <a href="RestaurantServlet?cuisine=<%= cuisine %>" class="filter-btn"><%= cuisine %></a>
+            <% } %>
+        </div>
+
+        <!-- Sort Bar -->
+        <div class="sort-bar">
+            <span>Sort by: </span>
+            <a href="RestaurantServlet?sort=rating" class="filter-btn">&#9733; Rating</a>
+            <a href="RestaurantServlet?sort=delivery" class="filter-btn">Delivery Time</a>
+            <a href="RestaurantServlet?sort=name" class="filter-btn">Name (A-Z)</a>
+        </div>
     </div>
 
     <!-- Restaurant Grid -->

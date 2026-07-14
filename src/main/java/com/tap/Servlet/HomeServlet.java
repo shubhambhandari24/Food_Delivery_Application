@@ -20,16 +20,9 @@ public class HomeServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        // Create DAO object
         RestaurantDAOimple dao = new RestaurantDAOimple();
-
-        // Fetch all restaurants
         List<Restaurant> allRestaurants = dao.getAllRestaurant();
-
-        // Send list to JSP
         req.setAttribute("allRestaurants", allRestaurants);
-
-        // Open home.jsp
         RequestDispatcher rd = req.getRequestDispatcher("home.jsp");
         rd.forward(req, resp);
     }

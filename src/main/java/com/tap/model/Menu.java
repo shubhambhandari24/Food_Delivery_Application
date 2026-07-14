@@ -146,5 +146,3 @@ public class Menu {
 				+ ", UpdatedAt=" + UpdatedAt + ", DeletedAt=" + DeletedAt + ", imagepath=" + imagepath + "]";
 	}
 }
-
-

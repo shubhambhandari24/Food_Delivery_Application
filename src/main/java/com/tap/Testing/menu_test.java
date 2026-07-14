@@ -14,7 +14,6 @@ public class menu_test {
 		try (Connection con = DBConnection.getConnection()) {
 		} catch (SQLException e) {
 			
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		Scanner scan = new Scanner(System.in);

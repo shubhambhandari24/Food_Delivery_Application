@@ -22,6 +22,7 @@ public class OrderTableDAOImple implements OrderTableDAO{
 	private static final String UPDATE_QUERY="update ordertable set Orderdate=?, TotalAmount=?, status=?, PaymentMethod=?"
 			+ " WHERE OrderId=?";
 	private static final String DELETE_QUERY="delete from ordertable Where OrderId=?";
+
 	@Override
 	public int addOrderTable(OrderTable o) {
 		int orderId=0;
@@ -43,7 +44,6 @@ public class OrderTableDAOImple implements OrderTableDAO{
 			e.printStackTrace();
 		}
 		return orderId;
-
 	}
 
 	@Override
@@ -93,7 +93,6 @@ public class OrderTableDAOImple implements OrderTableDAO{
 				String status = res.getString("status");
 				String PaymentMethod = res.getString("PaymentMethod");
 				o = new OrderTable(OrderId, UserId, RestaurantId, OrderDate, TotalAmount, status, PaymentMethod);
-
 			}
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -124,30 +123,30 @@ public class OrderTableDAOImple implements OrderTableDAO{
 		}
 		return al;
 	}
+
+	@Override
 	public List<OrderTable> getOrdersByUserId(int userId){
 		OrderTable o=null;
 		ArrayList<OrderTable> al = new ArrayList<OrderTable>();
-	try {
-		Connection con = DBConnection.getConnection();
-		PreparedStatement pstmt = con.prepareStatement(SELECT_Q);
-		pstmt.setInt(1, userId);
-		ResultSet res = pstmt.executeQuery();
-		while(res.next()) {
-			int OrderId = res.getInt("OrderId");
-			int UserId = res.getInt("UserId");
-			int RestaurantId = res.getInt("RestaurantId");
-			Timestamp OrderDate = res.getTimestamp("OrderDate");
-			double TotalAmount = res.getDouble("TotalAmount");
-			String status = res.getString("status");
-			String PaymentMethod = res.getString("PaymentMethod");
-			o = new OrderTable(OrderId, UserId, RestaurantId, OrderDate, TotalAmount, status, PaymentMethod);
-			al.add(o);
-		}
-		
-	}catch (Exception e) {
+		try {
+			Connection con = DBConnection.getConnection();
+			PreparedStatement pstmt = con.prepareStatement(SELECT_Q);
+			pstmt.setInt(1, userId);
+			ResultSet res = pstmt.executeQuery();
+			while(res.next()) {
+				int OrderId = res.getInt("OrderId");
+				int UserId = res.getInt("UserId");
+				int RestaurantId = res.getInt("RestaurantId");
+				Timestamp OrderDate = res.getTimestamp("OrderDate");
+				double TotalAmount = res.getDouble("TotalAmount");
+				String status = res.getString("status");
+				String PaymentMethod = res.getString("PaymentMethod");
+				o = new OrderTable(OrderId, UserId, RestaurantId, OrderDate, TotalAmount, status, PaymentMethod);
+				al.add(o);
+			}
+		}catch (Exception e) {
 			e.printStackTrace();
+		}
+		return al;
 	}
-	return al;
-	}
-
 }

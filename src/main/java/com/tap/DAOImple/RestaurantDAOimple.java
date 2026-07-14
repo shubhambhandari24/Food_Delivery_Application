@@ -85,6 +85,7 @@ public class RestaurantDAOimple implements RestaurantDAO {
             pstmt.setInt(1, id);
             ResultSet res = pstmt.executeQuery();
             while (res.next()) {
+            	int RestaurantId = res.getInt("RestaurantId");
                 String name = res.getString("name");
                 String Culsinetype = res.getString("Culsinetype");
                 int deliverytime = res.getInt("deliverytime");
@@ -92,8 +93,7 @@ public class RestaurantDAOimple implements RestaurantDAO {
                 double rating = res.getDouble("rating");
                 boolean isActive = res.getBoolean("isActive");
                 String imagepath = res.getString("imagepath"); 
-                
-                r = new Restaurant(name, Culsinetype, deliverytime, address, rating, isActive, imagepath);
+                 r = new Restaurant(RestaurantId, name, Culsinetype, deliverytime, address, rating, isActive, imagepath);
             }
         } catch (SQLException e) {
             e.printStackTrace();

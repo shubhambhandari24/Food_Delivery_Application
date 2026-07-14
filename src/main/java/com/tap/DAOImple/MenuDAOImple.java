@@ -40,7 +40,6 @@ public class MenuDAOImple implements MenuDAO{
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-
 	}
 
 	@Override
@@ -59,7 +58,6 @@ public class MenuDAOImple implements MenuDAO{
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-
 	}
 
 	@Override
@@ -109,8 +107,6 @@ public class MenuDAOImple implements MenuDAO{
 			PreparedStatement stmt = con.prepareStatement(SELECT_QUERY_2);
 			stmt.setInt(1, id);
 			ResultSet res = stmt.executeQuery();
-			
-			
 			while(res.next()) {
 				int menuid = res.getInt("menuid");
 				int RestaurantId = res.getInt("RestaurantId");
@@ -121,7 +117,6 @@ public class MenuDAOImple implements MenuDAO{
 				Timestamp UpdatedAt = res.getTimestamp("UpdatedAt");
 				Timestamp DeletedAt = res.getTimestamp("DeletedAt");
 				String imagepath = res.getString("imagepath");
-				
 				Menu m = new Menu(menuid, RestaurantId, itemName, price, isAvailable, Category, UpdatedAt, DeletedAt, imagepath);
 				al.add(m);
 			}
@@ -130,5 +125,4 @@ public class MenuDAOImple implements MenuDAO{
 		}
 		return al;
 	}
-
 }

@@ -27,8 +27,6 @@ protected void service(HttpServletRequest req, HttpServletResponse resp) throws 
 			 cart = new Cart();
 			 session.setAttribute("cart", cart);
 			 session.setAttribute("restaurantId", restaurantId);
-			 
-			 
 		}
 			 
 			 

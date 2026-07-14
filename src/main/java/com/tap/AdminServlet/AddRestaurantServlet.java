@@ -1,0 +1,31 @@
+package com.tap.AdminServlet;
+
+import java.io.IOException;
+
+import com.tap.DAOImple.RestaurantDAOimple;
+import com.tap.model.Restaurant;
+
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+@WebServlet("/AddRestaurantServlet")
+public class AddRestaurantServlet extends HttpServlet{
+	@Override
+	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		String name = req.getParameter("name");
+		String Culsinetype = req.getParameter("Culsinetype");
+		int deliveryTime = Integer.parseInt(req.getParameter("deliveryTime"));
+		String address = req.getParameter("address");
+		double rating = Double.parseDouble(req.getParameter("rating"));
+		boolean isActive = Boolean.parseBoolean(req.getParameter("isActive"));
+		String imagepath = req.getParameter("imagepath");
+		Restaurant r = new Restaurant(name, Culsinetype, deliveryTime, address, rating, isActive, imagepath);
+		RestaurantDAOimple rdao = new RestaurantDAOimple();
+		rdao.addRestaurant(r);
+		resp.sendRedirect("RestaurantListServlet");
+		
+	}
+
+}

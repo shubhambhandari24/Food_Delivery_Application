@@ -54,11 +54,11 @@
         .hero-bg {
             position: absolute; inset: 0; z-index: 0;
             background: url('images/food_bg.jpg') center/cover no-repeat;
-            filter: brightness(0.6);
+            filter: brightness(0.85);
         }
         .hero-overlay {
             position: absolute; inset: 0; z-index: 1;
-            background: linear-gradient(135deg, rgba(17,17,17,0.45) 0%, rgba(17,17,17,0.7) 100%);
+            background: linear-gradient(135deg, rgba(17,17,17,0.2) 0%, rgba(17,17,17,0.5) 100%);
         }
         .hero-content {
             position: relative; z-index: 2;
@@ -154,7 +154,14 @@
             <li><a href="Cart.jsp" class="nav-link">Cart</a></li>
             <li><a href="OrderHistoryServlet" class="nav-link">My Orders</a></li>
             <li><a href="Profile.jsp" class="nav-link">Profile</a></li>
-            <li><a href="Logout.jsp" class="nav-link">Logout</a></li>
+            <%
+                com.tap.model.Customer _navCustomer = (com.tap.model.Customer) session.getAttribute("customer");
+                if (_navCustomer != null) {
+            %>
+                <li><a href="Logout.jsp" class="nav-link">Logout</a></li>
+            <% } else { %>
+                <li><a href="Login.html" class="nav-link" style="background:var(--accent);color:#fff;padding:8px 20px;border-radius:8px;font-weight:600;">Login</a></li>
+            <% } %>
         </ul>
     </nav>
 
