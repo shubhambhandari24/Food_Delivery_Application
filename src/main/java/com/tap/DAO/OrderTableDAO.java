@@ -11,5 +11,8 @@ public interface OrderTableDAO {
 	OrderTable getOrderTable(int id);
 	List<OrderTable>getAllOrderTable();
 	List<OrderTable> getOrdersByUserId(int userId);
+	void updateOrderStatus(int orderId, String status);
+	int getTotalOrders();
+	double getTotalRevenue();
 
 }

@@ -15,8 +15,34 @@ public class Menu {
 	private String imagepath; 
 
 	public Menu() {}
+	
 
 	
+	public Menu(int menuId, int restaurantId, String itemName, double price, boolean isAvailable, String category,
+			String imagepath) {
+		super();
+		this.menuId = menuId;
+		RestaurantId = restaurantId;
+		this.itemName = itemName;
+		this.price = price;
+		this.isAvailable = isAvailable;
+		Category = category;
+		this.imagepath = imagepath;
+	}
+
+
+
+	public Menu(String itemName, double price, boolean isAvailable, String category, String imagepath) {
+		super();
+		this.itemName = itemName;
+		this.price = price;
+		this.isAvailable = isAvailable;
+		Category = category;
+		this.imagepath = imagepath;
+	}
+
+
+
 	public Menu(int restaurantId, String itemName, double price, boolean isAvailable, String category) {
 		RestaurantId = restaurantId;
 		this.itemName = itemName;

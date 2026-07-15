@@ -10,4 +10,5 @@ public interface CustomerDAO {
 	Customer getCustomer(int id);
 	Customer getCustomerByEmail(String email);
 	List<Customer>getAllCustomer();
+	int getTotalUsers();
 }

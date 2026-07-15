@@ -18,9 +18,11 @@ public class MenuDAOImple implements MenuDAO{
 			+ " VALUES (?,?,?,?,?,?,?,?)";
 	private static final String SELECT_QUERY = "SELECT * FROM menu WHERE menuid=?";
 	private static final String SELECT_QUERY_2 = "SELECT * FROM menu Where restaurantId=?";
-	private static final String UPDATE_QUERY = "UPDATE menu SET itemName=?, price=?, isAvailable=?, Category=?, imagepath=?"
+	private static final String UPDATE_QUERY = "UPDATE menu SET RestaurantId=?, itemName=?, price=?, isAvailable=?, Category=?, imagepath=?"
 			+ " WHERE menuid=?";
 	private static final String DELETE_QUERY = "DELETE FROM menu WHERE menuid=?";
+	private static final String GeT_MENU="select * from menu";
+	private static final String COUNT_MENU="select COUNT(*) from menu";
 
 	@Override
 	public void addMenu(Menu m) {
@@ -47,12 +49,13 @@ public class MenuDAOImple implements MenuDAO{
 		Connection con = DBConnection.getConnection();
 		try {
 			PreparedStatement pstmt = con.prepareStatement(UPDATE_QUERY);
-			pstmt.setString(1, m.getItemName());
-			pstmt.setDouble(2, m.getPrice());
-			pstmt.setBoolean(3, m.getIsAvailable());
-			pstmt.setString(4, m.getCategory());
-			pstmt.setString(5, m.getImagepath()); 
-			pstmt.setInt(6, m.getMenuId());
+			pstmt.setInt(1, m.getRestaurantId());
+			pstmt.setString(2, m.getItemName());
+			pstmt.setDouble(3, m.getPrice());
+			pstmt.setBoolean(4, m.getIsAvailable());
+			pstmt.setString(5, m.getCategory());
+			pstmt.setString(6, m.getImagepath()); 
+			pstmt.setInt(7, m.getMenuId());
 			int i = pstmt.executeUpdate();
 			System.out.println(i);
 		} catch (SQLException e) {
@@ -124,5 +127,49 @@ public class MenuDAOImple implements MenuDAO{
 			e.printStackTrace();
 		}
 		return al;
+
+	}
+	@Override
+	public List<Menu> getAllMenus() {
+		ArrayList<Menu> al = new ArrayList<Menu>();
+		Menu m=null;
+		Connection con = DBConnection.getConnection();
+		try {
+			Statement stmt = con.createStatement();
+			ResultSet res = stmt.executeQuery(GeT_MENU);
+			while(res.next()) {
+				int menuId = res.getInt("menuId");
+				int restaurantId = res.getInt("RestaurantId");
+				String itemName = res.getString("itemName");
+				double price = res.getDouble("price");
+				boolean isAvailable = res.getBoolean("isAvailable");
+				String Category = res.getString("Category");
+				Timestamp UpdatedAt = res.getTimestamp("UpdatedAt");
+				Timestamp DeletedAt = res.getTimestamp("DeletedAt");
+				String imagepath = res.getString("imagepath");
+				m = new Menu(menuId, restaurantId, itemName, price, isAvailable, Category, UpdatedAt, DeletedAt, imagepath);
+				al.add(m);
+
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return al;
+	}
+	@Override
+	public int getTotalMenus() {
+		Connection con = DBConnection.getConnection();
+		try {
+			Statement stmt = con.createStatement();
+			ResultSet res = stmt.executeQuery(COUNT_MENU);
+			while(res.next()) {
+				return res.getInt(1);
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return 0;
 	}
 }

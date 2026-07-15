@@ -9,5 +9,6 @@ public interface RestaurantDAO {
 	void deleteRestaurant(int id);
 	Restaurant getRestaurant(int id);
 	List<Restaurant>getAllRestaurant();
+	int getTotalRestaurants();
 
 }

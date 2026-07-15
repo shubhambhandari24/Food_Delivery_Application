@@ -8,4 +8,6 @@ public interface MenuDAO {
 	void deleteMenu(int id);
 	Menu getMenu(int id);
 	List<Menu>getAllMenu(int id);
+	List<Menu>getAllMenus();
+	int getTotalMenus();
 }

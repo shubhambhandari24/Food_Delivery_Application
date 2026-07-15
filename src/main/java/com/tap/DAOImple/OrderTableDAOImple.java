@@ -22,6 +22,12 @@ public class OrderTableDAOImple implements OrderTableDAO{
 	private static final String UPDATE_QUERY="update ordertable set Orderdate=?, TotalAmount=?, status=?, PaymentMethod=?"
 			+ " WHERE OrderId=?";
 	private static final String DELETE_QUERY="delete from ordertable Where OrderId=?";
+	private static final String UPDATE_QUERY_2="UPDATE ordertable"
+			+ "SET status=?"
+			+ "WHERE OrderId=?";
+	private static final String TOTAL_ORDER="select COUNT(*) from ordertable";
+	private static final String TOTAL_REVENUE =
+	        "SELECT IFNULL(SUM(TotalAmount),0) FROM ordertable";
 
 	@Override
 	public int addOrderTable(OrderTable o) {
@@ -148,5 +154,49 @@ public class OrderTableDAOImple implements OrderTableDAO{
 			e.printStackTrace();
 		}
 		return al;
+	}
+	@Override
+	public void updateOrderStatus(int orderId, String status) {
+			Connection con = DBConnection.getConnection();
+			try {
+				PreparedStatement pstmt = con.prepareStatement(UPDATE_QUERY_2);
+				pstmt.setInt(1, orderId);
+				pstmt.setString(2, status);
+				int i = pstmt.executeUpdate();
+				System.out.println(i);
+			} catch (SQLException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+	}
+	@Override
+	public int getTotalOrders() {
+		Connection con = DBConnection.getConnection();
+		try {
+			Statement stmt = con.createStatement();
+			ResultSet res = stmt.executeQuery(TOTAL_ORDER);
+			while(res.next()) {
+				return res.getInt(1);
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return 0;
+	}
+	@Override
+	public double getTotalRevenue() {
+		Connection con = DBConnection.getConnection();
+		try {
+			Statement stmt = con.createStatement();
+			ResultSet res = stmt.executeQuery(TOTAL_REVENUE);
+			while(res.next()) {
+				return res.getInt(1);
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return 0;
 	}
 }

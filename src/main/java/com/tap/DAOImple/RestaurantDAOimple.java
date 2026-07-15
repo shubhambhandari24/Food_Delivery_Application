@@ -23,6 +23,7 @@ public class RestaurantDAOimple implements RestaurantDAO {
     private static final String UPDATE_QUERY = "UPDATE restaurant SET name = ?, culsinetype = ?, deliverytime = ?, address = ?, rating = ?, isactive = ?, imagepath = ? WHERE RestaurantId = ?";
     
     private static final String DELETE_QUERY = "DELETE FROM restaurant WHERE RestaurantId = ?";
+    private static final String COUNT_QUERY="select COUNT(*) from restaurant";
 
     @Override
     public void addRestaurant(Restaurant r) {
@@ -41,6 +42,21 @@ public class RestaurantDAOimple implements RestaurantDAO {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
+    @Override
+    public int getTotalRestaurants() {
+    	Connection con = DBConnection.getConnection();
+    	try {
+			Statement stmt = con.createStatement();
+			ResultSet res = stmt.executeQuery(COUNT_QUERY);
+			while(res.next()) {
+				return res.getInt(1);
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+    	return 0;
     }
 
     @Override

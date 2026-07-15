@@ -27,7 +27,7 @@ public class AdminLoginServlet extends HttpServlet{
 				if(BCrypt.checkpw(password, Dbpassword)) {
 					session.setAttribute("admin", admin);
 					session.setAttribute("adminEmail", email);
-					resp.sendRedirect("admin/dashboard.jsp");
+					resp.sendRedirect("DashboardServlet");		
 					return;
 				}
 			}

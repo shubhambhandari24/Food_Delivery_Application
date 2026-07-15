@@ -24,6 +24,7 @@ public class CustomerDAOImple implements CustomerDAO{
 			+ " WHERE Email_id=?";
 	private static final String SELECT_QUERY_2="select * from customer";
 	private static final String DELETE_QUERY="delete from customer where userId=?";
+	private static final String COUNT_QUERY="select count(*) from customer";
 
 
 	@Override
@@ -155,15 +156,30 @@ public class CustomerDAOImple implements CustomerDAO{
 				Timestamp createddate = res.getTimestamp("createddate");
 				Timestamp logindate = res.getTimestamp("logindate");
 				c = new Customer(userId, name, Email_Id, address, password, role, createddate, logindate);
-				
+				al.add(c);
+
 
 			}
 
-			al.add(c);
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
 		return al;
+	}
+	@Override
+	public int getTotalUsers() {
+		Connection con = DBConnection.getConnection();
+		try {
+			Statement stmt = con.createStatement();
+			ResultSet res = stmt.executeQuery(COUNT_QUERY);
+			while(res.next()) {
+				return res.getInt(1);
+			}
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return 0;	
 	}
 
 }
